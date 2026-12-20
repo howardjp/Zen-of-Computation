@@ -1,0 +1,2200 @@
+{
+  "schema_version": 1,
+  "title": "The Zen of Computation",
+  "subtitle": "The Art of Thinking Computationally",
+  "author": "James P. Howard, II",
+  "target_lessons": 108,
+  "parts": [
+    {
+      "number": 1,
+      "title": "The Way of the Question",
+      "purpose": "Turn an informal request into a computational question whose answer can be checked.",
+      "lessons": [
+        {
+          "id": "001",
+          "slug": "the-unfinished-question",
+          "title": "The Unfinished Question",
+          "topics": [
+            "specification",
+            "constraints",
+            "tie-breaking"
+          ],
+          "objective": "Turn an ambiguous request into explicit inputs, constraints, outputs, and a rule for ties.",
+          "prerequisites": [],
+          "status": "draft",
+          "source": "manuscript/lessons/001-the-unfinished-question.md",
+          "example": "examples/001_specification.py"
+        },
+        {
+          "id": "002",
+          "slug": "the-question-and-the-occasion",
+          "title": "The Question and the Occasion",
+          "topics": [
+            "problems",
+            "instances",
+            "generalization"
+          ],
+          "objective": "Distinguish a general computational problem from one instance of that problem.",
+          "prerequisites": [
+            "001"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "003",
+          "slug": "the-empty-basket",
+          "title": "The Empty Basket",
+          "topics": [
+            "sets",
+            "membership",
+            "empty inputs"
+          ],
+          "objective": "Specify membership and handle an empty collection without inventing an answer.",
+          "prerequisites": [
+            "001"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "004",
+          "slug": "the-two-promises",
+          "title": "The Two Promises",
+          "topics": [
+            "logic",
+            "implication",
+            "quantifiers"
+          ],
+          "objective": "Distinguish necessary and sufficient conditions and interpret a quantified requirement.",
+          "prerequisites": [
+            "002",
+            "003"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "005",
+          "slug": "the-one-contrary-stone",
+          "title": "The One Contrary Stone",
+          "topics": [
+            "counterexamples",
+            "proof",
+            "testing"
+          ],
+          "objective": "Use a counterexample to refute a general claim and explain what successful tests establish.",
+          "prerequisites": [
+            "004"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "006",
+          "slug": "the-map-of-the-garden",
+          "title": "The Map of the Garden",
+          "topics": [
+            "abstraction",
+            "models",
+            "assumptions"
+          ],
+          "objective": "State what a model includes, what it omits, and which conclusions depend on that choice.",
+          "prerequisites": [
+            "001",
+            "002"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "007",
+          "slug": "the-same-offering",
+          "title": "The Same Offering",
+          "topics": [
+            "functions",
+            "inputs",
+            "outputs"
+          ],
+          "objective": "Describe a function through its domain, output, and behavior on the same input.",
+          "prerequisites": [
+            "003",
+            "006"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "008",
+          "slug": "the-changed-bowl",
+          "title": "The Changed Bowl",
+          "topics": [
+            "state",
+            "assignment",
+            "transitions"
+          ],
+          "objective": "Trace how a sequence of operations changes a small system's state.",
+          "prerequisites": [
+            "007"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "009",
+          "slug": "the-instructions-that-obeyed",
+          "title": "The Instructions That Obeyed",
+          "topics": [
+            "syntax",
+            "semantics",
+            "execution"
+          ],
+          "objective": "Distinguish well-formed instructions from instructions that implement the intended task.",
+          "prerequisites": [
+            "001",
+            "008"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "The Nature of Emptiness",
+      "purpose": "Understand how a finite machine represents information and what a representation can preserve.",
+      "lessons": [
+        {
+          "id": "010",
+          "slug": "the-two-marks",
+          "title": "The Two Marks",
+          "topics": [
+            "binary",
+            "positional notation",
+            "bits"
+          ],
+          "objective": "Encode and decode small integers and account for the available bit patterns.",
+          "prerequisites": [
+            "003"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "011",
+          "slug": "the-unwritten-character",
+          "title": "The Unwritten Character",
+          "topics": [
+            "text encoding",
+            "Unicode",
+            "representation"
+          ],
+          "objective": "Explain why a character, its code point, and its encoded bytes are different objects.",
+          "prerequisites": [
+            "010"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "012",
+          "slug": "the-two-measures",
+          "title": "The Two Measures",
+          "topics": [
+            "types",
+            "units",
+            "valid operations"
+          ],
+          "objective": "Detect an operation that mixes incompatible meanings despite compatible numeric representations.",
+          "prerequisites": [
+            "007",
+            "010"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "013",
+          "slug": "the-names-on-the-bowl",
+          "title": "The Names on the Bowl",
+          "topics": [
+            "identity",
+            "references",
+            "aliasing"
+          ],
+          "objective": "Trace a change when two names refer to the same mutable object.",
+          "prerequisites": [
+            "008",
+            "012"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "014",
+          "slug": "the-rooms-of-memory",
+          "title": "The Rooms of Memory",
+          "topics": [
+            "memory",
+            "instructions",
+            "storage"
+          ],
+          "objective": "Follow a small instruction-and-data model and distinguish memory from persistent storage.",
+          "prerequisites": [
+            "008",
+            "010"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "015",
+          "slug": "the-scribe-and-the-interpreter",
+          "title": "The Scribe and the Interpreter",
+          "topics": [
+            "languages",
+            "compilation",
+            "interpretation"
+          ],
+          "objective": "Explain how a written program acquires executable meaning through an implementation.",
+          "prerequisites": [
+            "009",
+            "014"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "016",
+          "slug": "the-repeated-message",
+          "title": "The Repeated Message",
+          "topics": [
+            "compression",
+            "lossless encoding",
+            "lossy encoding"
+          ],
+          "objective": "Distinguish exact reconstruction from a representation that deliberately discards information.",
+          "prerequisites": [
+            "010",
+            "011"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "017",
+          "slug": "the-missing-mark",
+          "title": "The Missing Mark",
+          "topics": [
+            "redundancy",
+            "error detection",
+            "communication"
+          ],
+          "objective": "Show how a simple redundant representation detects some transmission errors and misses others.",
+          "prerequisites": [
+            "010",
+            "016"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "018",
+          "slug": "the-unexpected-message",
+          "title": "The Unexpected Message",
+          "topics": [
+            "counting",
+            "probability",
+            "information"
+          ],
+          "objective": "Relate a finite collection of possible messages to the bits needed to distinguish them.",
+          "prerequisites": [
+            "003",
+            "010",
+            "016"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "The Vessels of Knowledge",
+      "purpose": "Choose structures by their operations, relationships, and promises about stored data.",
+      "lessons": [
+        {
+          "id": "019",
+          "slug": "the-ordered-drawers",
+          "title": "The Ordered Drawers",
+          "topics": [
+            "arrays",
+            "linked structures",
+            "access patterns"
+          ],
+          "objective": "Compare direct access with traversal and identify the operation each representation favors.",
+          "prerequisites": [
+            "013",
+            "014"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "020",
+          "slug": "the-waiting-novices",
+          "title": "The Waiting Novices",
+          "topics": [
+            "stacks",
+            "queues",
+            "ordering"
+          ],
+          "objective": "Trace stack and queue operations and choose an order appropriate to a stated task.",
+          "prerequisites": [
+            "008",
+            "019"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "021",
+          "slug": "the-name-at-the-gate",
+          "title": "The Name at the Gate",
+          "topics": [
+            "maps",
+            "hash tables",
+            "collisions"
+          ],
+          "objective": "Explain key lookup, equality, and collision handling without confusing a key with its location.",
+          "prerequisites": [
+            "011",
+            "012",
+            "019"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "022",
+          "slug": "the-rooms-within-rooms",
+          "title": "The Rooms Within Rooms",
+          "topics": [
+            "trees",
+            "hierarchy",
+            "traversal"
+          ],
+          "objective": "Represent a hierarchy and trace a tree traversal.",
+          "prerequisites": [
+            "019",
+            "020"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "023",
+          "slug": "the-paths-between-gardens",
+          "title": "The Paths Between Gardens",
+          "topics": [
+            "graphs",
+            "vertices",
+            "edges"
+          ],
+          "objective": "Model connections as a graph and distinguish connectivity from physical distance.",
+          "prerequisites": [
+            "006",
+            "022"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "024",
+          "slug": "the-vessel-and-its-promise",
+          "title": "The Vessel and Its Promise",
+          "topics": [
+            "abstract data types",
+            "invariants",
+            "interfaces"
+          ],
+          "objective": "Separate an operation's contract from the representation that implements it.",
+          "prerequisites": [
+            "007",
+            "019",
+            "020"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "025",
+          "slug": "the-register-after-nightfall",
+          "title": "The Register After Nightfall",
+          "topics": [
+            "persistence",
+            "data lifecycle",
+            "durability"
+          ],
+          "objective": "Identify what must survive a program's termination and how that changes the data model.",
+          "prerequisites": [
+            "014",
+            "024"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "026",
+          "slug": "the-question-that-moved-the-index",
+          "title": "The Question That Moved the Index",
+          "topics": [
+            "queries",
+            "indexes",
+            "data organization"
+          ],
+          "objective": "Explain why an index speeds some queries while adding storage and maintenance costs.",
+          "prerequisites": [
+            "019",
+            "021",
+            "025"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "027",
+          "slug": "one-name-in-two-registers",
+          "title": "One Name in Two Registers",
+          "topics": [
+            "keys",
+            "relationships",
+            "schemas",
+            "provenance"
+          ],
+          "objective": "Model identity and relationships and trace the origin of a stored value.",
+          "prerequisites": [
+            "012",
+            "025",
+            "026"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "The Path of Action",
+      "purpose": "Construct procedures and establish why their steps produce the promised result.",
+      "lessons": [
+        {
+          "id": "028",
+          "slug": "the-repeated-step",
+          "title": "The Repeated Step",
+          "topics": [
+            "iteration",
+            "loop state",
+            "tracing"
+          ],
+          "objective": "Trace an iterative procedure and identify the state that changes on each repetition.",
+          "prerequisites": [
+            "008",
+            "009",
+            "020"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "029",
+          "slug": "the-returning-path",
+          "title": "The Returning Path",
+          "topics": [
+            "recursion",
+            "base cases",
+            "call structure"
+          ],
+          "objective": "Trace a recursive procedure and identify its base case and decreasing subproblem.",
+          "prerequisites": [
+            "007",
+            "022",
+            "028"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "030",
+          "slug": "the-bowl-that-kept-its-shape",
+          "title": "The Bowl That Kept Its Shape",
+          "topics": [
+            "loop invariants",
+            "correctness",
+            "postconditions"
+          ],
+          "objective": "Use an invariant to connect initialization, repeated steps, and the final result.",
+          "prerequisites": [
+            "004",
+            "005",
+            "028"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "031",
+          "slug": "the-divided-task",
+          "title": "The Divided Task",
+          "topics": [
+            "divide and conquer",
+            "composition",
+            "subproblems"
+          ],
+          "objective": "Break a task into smaller instances and explain how their answers combine.",
+          "prerequisites": [
+            "023",
+            "029",
+            "030"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "032",
+          "slug": "the-nearest-gift",
+          "title": "The Nearest Gift",
+          "topics": [
+            "greedy strategies",
+            "counterexamples",
+            "local choice"
+          ],
+          "objective": "Find a counterexample to an attractive local-choice rule and state when it is justified.",
+          "prerequisites": [
+            "005",
+            "023",
+            "031"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "033",
+          "slug": "the-remembered-path",
+          "title": "The Remembered Path",
+          "topics": [
+            "memoization",
+            "dynamic programming",
+            "overlapping subproblems"
+          ],
+          "objective": "Identify repeated subproblems and reuse their results under a stated recurrence.",
+          "prerequisites": [
+            "021",
+            "029",
+            "031"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "034",
+          "slug": "the-books-in-order",
+          "title": "The Books in Order",
+          "topics": [
+            "sorting",
+            "searching",
+            "preconditions"
+          ],
+          "objective": "Explain how ordering supports search and verify the assumptions a search procedure needs.",
+          "prerequisites": [
+            "019",
+            "028",
+            "030"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "035",
+          "slug": "the-promise-between-scribes",
+          "title": "The Promise Between Scribes",
+          "topics": [
+            "interfaces",
+            "decomposition",
+            "side effects"
+          ],
+          "objective": "Compose procedures using explicit contracts and track side effects that cross the boundary.",
+          "prerequisites": [
+            "007",
+            "013",
+            "024",
+            "030"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "036",
+          "slug": "the-last-step",
+          "title": "The Last Step",
+          "topics": [
+            "termination",
+            "progress measures",
+            "correctness"
+          ],
+          "objective": "Give a progress argument for termination and distinguish it from partial correctness.",
+          "prerequisites": [
+            "029",
+            "030",
+            "035"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "The Measure of Effort",
+      "purpose": "Analyze computational work and connect the analysis to finite workloads and measurements.",
+      "lessons": [
+        {
+          "id": "037",
+          "slug": "the-counting-of-footsteps",
+          "title": "The Counting of Footsteps",
+          "topics": [
+            "cost models",
+            "input size",
+            "primitive operations"
+          ],
+          "objective": "Choose an input-size measure and a cost model before counting a procedure's work.",
+          "prerequisites": [
+            "028",
+            "034"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "038",
+          "slug": "the-mountain-and-the-pebble",
+          "title": "The Mountain and the Pebble",
+          "topics": [
+            "asymptotic notation",
+            "bounds",
+            "growth"
+          ],
+          "objective": "Interpret asymptotic bounds while identifying what information the notation omits.",
+          "prerequisites": [
+            "004",
+            "037"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "039",
+          "slug": "the-gift-of-a-faster-machine",
+          "title": "The Gift of a Faster Machine",
+          "topics": [
+            "growth rates",
+            "hardware speedup",
+            "capacity"
+          ],
+          "objective": "Calculate how a fixed-factor speedup changes the feasible input size under stated cost models.",
+          "prerequisites": [
+            "037",
+            "038"
+          ],
+          "status": "draft",
+          "source": "manuscript/lessons/039-the-gift-of-a-faster-machine.md",
+          "example": "examples/039_growth.py"
+        },
+        {
+          "id": "040",
+          "slug": "the-hidden-loop",
+          "title": "The Hidden Loop",
+          "topics": [
+            "composition of costs",
+            "membership",
+            "nested work"
+          ],
+          "objective": "Expose repeated work inside a helper operation and derive its total cost.",
+          "prerequisites": [
+            "021",
+            "028",
+            "037",
+            "038"
+          ],
+          "status": "draft",
+          "source": "manuscript/lessons/040-the-hidden-loop.md",
+          "example": "examples/040_hidden_loop.py"
+        },
+        {
+          "id": "041",
+          "slug": "the-unfortunate-pilgrim",
+          "title": "The Unfortunate Pilgrim",
+          "topics": [
+            "worst case",
+            "average case",
+            "input distributions"
+          ],
+          "objective": "Distinguish worst-case guarantees from averages that depend on a stated input distribution.",
+          "prerequisites": [
+            "018",
+            "034",
+            "037",
+            "038"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "042",
+          "slug": "the-patient-collector",
+          "title": "The Patient Collector",
+          "topics": [
+            "amortized analysis",
+            "sequences",
+            "resizing"
+          ],
+          "objective": "Bound the total cost of a sequence that contains occasional expensive operations.",
+          "prerequisites": [
+            "019",
+            "037",
+            "040"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "043",
+          "slug": "the-infinite-library",
+          "title": "The Infinite Library",
+          "topics": [
+            "time-space tradeoffs",
+            "caching",
+            "recomputation"
+          ],
+          "objective": "Compare storing an intermediate result with recomputing it under resource constraints.",
+          "prerequisites": [
+            "021",
+            "033",
+            "037"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "044",
+          "slug": "the-dogmatic-novice",
+          "title": "The Dogmatic Novice",
+          "topics": [
+            "constants",
+            "crossover points",
+            "finite workloads"
+          ],
+          "objective": "Find the crossover of two modeled costs and explain why asymptotic order alone cannot choose a finite implementation.",
+          "prerequisites": [
+            "037",
+            "038",
+            "039"
+          ],
+          "status": "draft",
+          "source": "manuscript/lessons/044-the-dogmatic-novice.md",
+          "example": "examples/044_crossover.py"
+        },
+        {
+          "id": "045",
+          "slug": "the-unmeasured-improvement",
+          "title": "The Unmeasured Improvement",
+          "topics": [
+            "benchmarking",
+            "workloads",
+            "reproducibility"
+          ],
+          "objective": "Design a repeatable performance comparison and keep measured time separate from operation counts.",
+          "prerequisites": [
+            "037",
+            "040",
+            "044"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "The Limits of Attainment",
+      "purpose": "Recognize different limits on computation and make explicit changes to a problem or its guarantees.",
+      "lessons": [
+        {
+          "id": "046",
+          "slug": "the-machine-of-rules",
+          "title": "The Machine of Rules",
+          "topics": [
+            "finite automata",
+            "states",
+            "recognition"
+          ],
+          "objective": "Trace a finite-state recognizer and identify the memory its model permits.",
+          "prerequisites": [
+            "008",
+            "009",
+            "028"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "047",
+          "slug": "the-interpreter-within",
+          "title": "The Interpreter Within",
+          "topics": [
+            "models of computation",
+            "universality",
+            "simulation"
+          ],
+          "objective": "Explain the idea of a machine interpreting a description of another computation.",
+          "prerequisites": [
+            "015",
+            "029",
+            "046"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "048",
+          "slug": "the-novice-who-waited",
+          "title": "The Novice Who Waited",
+          "topics": [
+            "computability",
+            "halting",
+            "decidability"
+          ],
+          "objective": "Explain the distinction between an unfinished computation and a general undecidability result.",
+          "prerequisites": [
+            "036",
+            "047"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "049",
+          "slug": "the-old-problem-in-new-robes",
+          "title": "The Old Problem in New Robes",
+          "topics": [
+            "reductions",
+            "problem recognition",
+            "equivalence"
+          ],
+          "objective": "Recognize a familiar computational problem inside a new specification and explain the direction of a reduction.",
+          "prerequisites": [
+            "002",
+            "006",
+            "023",
+            "038"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "050",
+          "slug": "the-certificate-at-the-gate",
+          "title": "The Certificate at the Gate",
+          "topics": [
+            "verification",
+            "certificates",
+            "search"
+          ],
+          "objective": "Distinguish finding a proposed answer from checking a supplied certificate.",
+          "prerequisites": [
+            "004",
+            "030",
+            "037",
+            "049"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "051",
+          "slug": "the-roads-of-two-kingdoms",
+          "title": "The Roads of Two Kingdoms",
+          "topics": [
+            "complexity classes",
+            "P and NP",
+            "open questions"
+          ],
+          "objective": "State the roles of efficient solution and efficient verification without assuming that P equals or differs from NP.",
+          "prerequisites": [
+            "038",
+            "049",
+            "050"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "052",
+          "slug": "the-journey-through-every-garden",
+          "title": "The Journey Through Every Garden",
+          "topics": [
+            "combinatorial growth",
+            "exact solutions",
+            "problem structure"
+          ],
+          "objective": "Identify why a natural exhaustive formulation grows rapidly without treating that formulation as a proof of a lower bound.",
+          "prerequisites": [
+            "023",
+            "039",
+            "049",
+            "051"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "053",
+          "slug": "the-narrow-gate",
+          "title": "The Narrow Gate",
+          "topics": [
+            "restricted instances",
+            "structural assumptions",
+            "tractability"
+          ],
+          "objective": "Explain how a restriction can change a problem and why a result for restricted instances needs that qualification.",
+          "prerequisites": [
+            "006",
+            "049",
+            "052"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "054",
+          "slug": "the-price-of-a-promise",
+          "title": "The Price of a Promise",
+          "topics": [
+            "approximation",
+            "heuristics",
+            "guarantees"
+          ],
+          "objective": "Distinguish an exact answer, a guaranteed approximation, and a heuristic result under explicit assumptions.",
+          "prerequisites": [
+            "001",
+            "032",
+            "051",
+            "053"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "The Imperfect Number",
+      "purpose": "Understand finite numerical representations and judge the accuracy of a computed answer.",
+      "lessons": [
+        {
+          "id": "055",
+          "slug": "the-bowl-that-would-not-fill",
+          "title": "The Bowl That Would Not Fill",
+          "topics": [
+            "floating point",
+            "binary fractions",
+            "equality"
+          ],
+          "objective": "Explain why finite binary representations affect decimal arithmetic and choose an appropriate comparison policy.",
+          "prerequisites": [
+            "010",
+            "012",
+            "018"
+          ],
+          "status": "draft",
+          "source": "manuscript/lessons/055-the-bowl-that-would-not-fill.md",
+          "example": "examples/055_floating_point.py"
+        },
+        {
+          "id": "056",
+          "slug": "the-last-grain",
+          "title": "The Last Grain",
+          "topics": [
+            "rounding",
+            "significant figures",
+            "range"
+          ],
+          "objective": "Account for rounding and representable range without confusing precision with accuracy.",
+          "prerequisites": [
+            "012",
+            "055"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "057",
+          "slug": "the-vanishing-difference",
+          "title": "The Vanishing Difference",
+          "topics": [
+            "cancellation",
+            "error accumulation",
+            "summation"
+          ],
+          "objective": "Trace how subtraction and repeated operations can amplify or expose numerical error.",
+          "prerequisites": [
+            "028",
+            "055",
+            "056"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "058",
+          "slug": "the-shaking-ruler",
+          "title": "The Shaking Ruler",
+          "topics": [
+            "conditioning",
+            "sensitivity",
+            "input error"
+          ],
+          "objective": "Distinguish a sensitive problem from an inaccurate implementation of a well-conditioned one.",
+          "prerequisites": [
+            "006",
+            "055",
+            "057"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "059",
+          "slug": "the-safer-path",
+          "title": "The Safer Path",
+          "topics": [
+            "numerical stability",
+            "equivalent formulas",
+            "algorithm choice"
+          ],
+          "objective": "Compare algebraically equivalent computations that behave differently in finite arithmetic.",
+          "prerequisites": [
+            "035",
+            "055",
+            "057",
+            "058"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "060",
+          "slug": "the-grid-across-the-river",
+          "title": "The Grid Across the River",
+          "topics": [
+            "discretization",
+            "step size",
+            "approximation"
+          ],
+          "objective": "State what a discrete approximation replaces and identify its sources of error.",
+          "prerequisites": [
+            "006",
+            "028",
+            "055",
+            "058"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "061",
+          "slug": "the-repeated-approximation",
+          "title": "The Repeated Approximation",
+          "topics": [
+            "iteration",
+            "convergence",
+            "fixed points"
+          ],
+          "objective": "Trace an iterative numerical method and separate apparent progress from a convergence guarantee.",
+          "prerequisites": [
+            "028",
+            "036",
+            "059",
+            "060"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "062",
+          "slug": "the-time-to-stop",
+          "title": "The Time to Stop",
+          "topics": [
+            "stopping criteria",
+            "tolerances",
+            "scale"
+          ],
+          "objective": "Choose a stopping rule with explicit absolute and relative scales and a finite resource limit.",
+          "prerequisites": [
+            "012",
+            "056",
+            "058",
+            "061"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "063",
+          "slug": "the-answer-examined-again",
+          "title": "The Answer Examined Again",
+          "topics": [
+            "residuals",
+            "independent checks",
+            "validation"
+          ],
+          "objective": "Check a numerical result independently and explain why a small residual may not imply a small solution error.",
+          "prerequisites": [
+            "030",
+            "058",
+            "059",
+            "062"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "The Many and the One",
+      "purpose": "Follow programs into operating systems, shared resources, networks, and partial failure.",
+      "lessons": [
+        {
+          "id": "064",
+          "slug": "the-monastery-running-irix",
+          "title": "The Monastery Running IRIX",
+          "topics": [
+            "portability",
+            "interfaces",
+            "dependencies"
+          ],
+          "objective": "Identify the environmental assumptions on which a program's portability depends.",
+          "prerequisites": [
+            "014",
+            "015",
+            "035"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "065",
+          "slug": "the-work-behind-the-gate",
+          "title": "The Work Behind the Gate",
+          "topics": [
+            "operating systems",
+            "processes",
+            "resource management"
+          ],
+          "objective": "Explain how an operating system mediates program execution, isolation, and shared resources.",
+          "prerequisites": [
+            "014",
+            "024",
+            "035",
+            "064"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "066",
+          "slug": "the-portable-monastery",
+          "title": "The Portable Monastery",
+          "topics": [
+            "containers",
+            "packaging",
+            "isolation"
+          ],
+          "objective": "Distinguish packaging dependencies from removing every assumption about the host environment.",
+          "prerequisites": [
+            "035",
+            "064",
+            "065"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "067",
+          "slug": "two-monks-and-one-bowl",
+          "title": "Two Monks and One Bowl",
+          "topics": [
+            "concurrency",
+            "shared state",
+            "atomicity"
+          ],
+          "objective": "Trace an interleaving that violates a shared-state invariant.",
+          "prerequisites": [
+            "008",
+            "013",
+            "030",
+            "065"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "068",
+          "slug": "the-locked-courtyard",
+          "title": "The Locked Courtyard",
+          "topics": [
+            "synchronization",
+            "deadlock",
+            "resource ordering"
+          ],
+          "objective": "Explain a deadlock and evaluate a simple ordering discipline under stated assumptions.",
+          "prerequisites": [
+            "020",
+            "036",
+            "065",
+            "067"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "069",
+          "slug": "the-thousand-idle-monks",
+          "title": "The Thousand Idle Monks",
+          "topics": [
+            "parallelism",
+            "serial fractions",
+            "Amdahl's law"
+          ],
+          "objective": "Calculate the limit imposed by a serial fraction under an explicit parallel speedup model.",
+          "prerequisites": [
+            "037",
+            "039",
+            "044",
+            "067"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "070",
+          "slug": "the-messenger-on-the-road",
+          "title": "The Messenger on the Road",
+          "topics": [
+            "networks",
+            "latency",
+            "retries",
+            "idempotence"
+          ],
+          "objective": "Distinguish delay from failure and explain why retrying an operation may change its effect.",
+          "prerequisites": [
+            "017",
+            "035",
+            "065",
+            "067"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "071",
+          "slug": "the-ledger-written-twice",
+          "title": "The Ledger Written Twice",
+          "topics": [
+            "transactions",
+            "isolation",
+            "durability"
+          ],
+          "objective": "Specify a multi-step update that must preserve an invariant despite concurrent work or failure.",
+          "prerequisites": [
+            "025",
+            "027",
+            "030",
+            "067",
+            "070"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "072",
+          "slug": "the-general-at-the-gate",
+          "title": "The General at the Gate",
+          "topics": [
+            "distributed coordination",
+            "fault models",
+            "conflicting observations"
+          ],
+          "objective": "Explain why agreement depends on communication and fault assumptions, including arbitrary participant behavior.",
+          "prerequisites": [
+            "004",
+            "050",
+            "067",
+            "070",
+            "071"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "The Uncertain World",
+      "purpose": "Reason about sampling, randomness, inference, and the limits of what observations establish.",
+      "lessons": [
+        {
+          "id": "073",
+          "slug": "the-borrowed-chance",
+          "title": "The Borrowed Chance",
+          "topics": [
+            "conditional probability",
+            "base rates",
+            "Bayesian reasoning"
+          ],
+          "objective": "Update a probability using explicit conditioning events and the relevant base rate.",
+          "prerequisites": [
+            "003",
+            "004",
+            "018"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "074",
+          "slug": "the-noisy-bell",
+          "title": "The Noisy Bell",
+          "topics": [
+            "sampling",
+            "selection bias",
+            "measurement"
+          ],
+          "objective": "Identify how an observation process changes the population a sample can represent.",
+          "prerequisites": [
+            "006",
+            "018",
+            "073"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "075",
+          "slug": "the-average-pilgrim",
+          "title": "The Average Pilgrim",
+          "topics": [
+            "expectation",
+            "variance",
+            "distributions"
+          ],
+          "objective": "Compute a simple expectation and show what the mean conceals about variation.",
+          "prerequisites": [
+            "018",
+            "041",
+            "073"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "076",
+          "slug": "the-moving-estimate",
+          "title": "The Moving Estimate",
+          "topics": [
+            "estimation",
+            "uncertainty intervals",
+            "repeated sampling"
+          ],
+          "objective": "Interpret an estimate and its uncertainty under a clearly stated sampling model.",
+          "prerequisites": [
+            "074",
+            "075"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "077",
+          "slug": "the-shuffled-path",
+          "title": "The Shuffled Path",
+          "topics": [
+            "randomized algorithms",
+            "random seeds",
+            "reproducibility"
+          ],
+          "objective": "Separate an algorithm's random choices from uncertainty in its inputs and reproduce a simulation run.",
+          "prerequisites": [
+            "028",
+            "041",
+            "045",
+            "075"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "078",
+          "slug": "the-paper-world",
+          "title": "The Paper World",
+          "topics": [
+            "Monte Carlo",
+            "simulation",
+            "model validation"
+          ],
+          "objective": "Use simulation to investigate a defined model and identify which real-world claims the model does not establish.",
+          "prerequisites": [
+            "006",
+            "060",
+            "075",
+            "077"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "079",
+          "slug": "the-tide-and-the-bell",
+          "title": "The Tide and the Bell",
+          "topics": [
+            "association",
+            "causation",
+            "confounding"
+          ],
+          "objective": "Construct an alternative explanation for an association and state what extra evidence a causal claim requires.",
+          "prerequisites": [
+            "004",
+            "006",
+            "073",
+            "074"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "080",
+          "slug": "the-convenient-measure",
+          "title": "The Convenient Measure",
+          "topics": [
+            "metrics",
+            "aggregation",
+            "uncertainty reporting"
+          ],
+          "objective": "Examine how an aggregate measure changes the question and may hide important variation.",
+          "prerequisites": [
+            "001",
+            "012",
+            "074",
+            "075",
+            "076"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "081",
+          "slug": "the-surprise-in-the-message",
+          "title": "The Surprise in the Message",
+          "topics": [
+            "entropy",
+            "information",
+            "coding"
+          ],
+          "objective": "Interpret information content and entropy for a simple discrete distribution.",
+          "prerequisites": [
+            "016",
+            "018",
+            "073",
+            "075"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "The Seeking Mind",
+      "purpose": "Formulate objectives and constraints, then choose methods and guarantees suited to the task.",
+      "lessons": [
+        {
+          "id": "082",
+          "slug": "the-garden-of-possibilities",
+          "title": "The Garden of Possibilities",
+          "topics": [
+            "optimization",
+            "objectives",
+            "decision variables"
+          ],
+          "objective": "Write a small optimization model with explicit choices, objective, and constraints.",
+          "prerequisites": [
+            "001",
+            "006",
+            "023",
+            "054"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "083",
+          "slug": "the-forbidden-path",
+          "title": "The Forbidden Path",
+          "topics": [
+            "feasibility",
+            "constraints",
+            "inconsistent requirements"
+          ],
+          "objective": "Identify an infeasible set of requirements before searching for a best solution.",
+          "prerequisites": [
+            "004",
+            "030",
+            "082"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "084",
+          "slug": "the-nearby-hill",
+          "title": "The Nearby Hill",
+          "topics": [
+            "local and global optima",
+            "gradients",
+            "landscapes"
+          ],
+          "objective": "Explain why local improvement need not produce a global optimum.",
+          "prerequisites": [
+            "032",
+            "058",
+            "061",
+            "082"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "085",
+          "slug": "the-flat-garden",
+          "title": "The Flat Garden",
+          "topics": [
+            "linear programming",
+            "convexity",
+            "geometry"
+          ],
+          "objective": "Interpret a small linear optimization problem geometrically and state the assumptions supporting a global conclusion.",
+          "prerequisites": [
+            "006",
+            "012",
+            "082",
+            "083",
+            "084"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "086",
+          "slug": "the-loosened-rope",
+          "title": "The Loosened Rope",
+          "topics": [
+            "relaxation",
+            "bounds",
+            "comparison"
+          ],
+          "objective": "Explain how relaxing a constraint can yield a bound rather than a feasible answer to the original problem.",
+          "prerequisites": [
+            "049",
+            "054",
+            "082",
+            "083"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "087",
+          "slug": "the-competing-gifts",
+          "title": "The Competing Gifts",
+          "topics": [
+            "multiple objectives",
+            "Pareto comparisons",
+            "tradeoffs"
+          ],
+          "objective": "Identify dominated choices and make the remaining value tradeoffs explicit.",
+          "prerequisites": [
+            "004",
+            "006",
+            "080",
+            "082"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "088",
+          "slug": "the-patient-search",
+          "title": "The Patient Search",
+          "topics": [
+            "search strategies",
+            "heuristics",
+            "resource limits"
+          ],
+          "objective": "Compare search strategies using their information, resource budget, and stopping conditions.",
+          "prerequisites": [
+            "023",
+            "031",
+            "032",
+            "033",
+            "054",
+            "082"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "089",
+          "slug": "the-changed-price",
+          "title": "The Changed Price",
+          "topics": [
+            "sensitivity",
+            "robustness",
+            "assumptions"
+          ],
+          "objective": "Test how an optimized choice changes when costs or constraints change.",
+          "prerequisites": [
+            "058",
+            "076",
+            "082",
+            "085",
+            "087"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "090",
+          "slug": "the-perfect-measure",
+          "title": "The Perfect Measure",
+          "topics": [
+            "proxy objectives",
+            "incentives",
+            "unintended outcomes"
+          ],
+          "objective": "Construct an example where improving a chosen metric makes the intended situation worse.",
+          "prerequisites": [
+            "001",
+            "006",
+            "079",
+            "080",
+            "082",
+            "087"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "The Learning Machine",
+      "purpose": "Connect learning from examples with representation, optimization, and evidence about new cases.",
+      "lessons": [
+        {
+          "id": "091",
+          "slug": "the-rule-among-examples",
+          "title": "The Rule Among Examples",
+          "topics": [
+            "training",
+            "inference",
+            "loss functions"
+          ],
+          "objective": "Distinguish fitting a rule to examples from applying the fitted rule to a new input.",
+          "prerequisites": [
+            "007",
+            "074",
+            "076",
+            "082"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "092",
+          "slug": "the-painted-boundary",
+          "title": "The Painted Boundary",
+          "topics": [
+            "features",
+            "classification",
+            "regression"
+          ],
+          "objective": "Relate a representation and prediction target to a simple learned decision rule.",
+          "prerequisites": [
+            "012",
+            "023",
+            "073",
+            "091"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "093",
+          "slug": "the-simple-apprentice",
+          "title": "The Simple Apprentice",
+          "topics": [
+            "baselines",
+            "parsimony",
+            "regularization"
+          ],
+          "objective": "Compare a learned model with a transparent baseline using a stated evaluation objective.",
+          "prerequisites": [
+            "044",
+            "080",
+            "084",
+            "091",
+            "092"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "094",
+          "slug": "the-unseen-forest",
+          "title": "The Unseen Forest",
+          "topics": [
+            "generalization",
+            "overfitting",
+            "validation"
+          ],
+          "objective": "Separate fitting performance from evidence about new cases and assign distinct roles to training, validation, and test data.",
+          "prerequisites": [
+            "074",
+            "076",
+            "091",
+            "092",
+            "093"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "095",
+          "slug": "the-shape-of-a-learner",
+          "title": "The Shape of a Learner",
+          "topics": [
+            "model families",
+            "capacity",
+            "inductive assumptions"
+          ],
+          "objective": "Compare how different model families represent possible relationships and constrain learning.",
+          "prerequisites": [
+            "006",
+            "022",
+            "084",
+            "091",
+            "092",
+            "094"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "096",
+          "slug": "the-examination-already-seen",
+          "title": "The Examination Already Seen",
+          "topics": [
+            "data leakage",
+            "grouped data",
+            "prediction time"
+          ],
+          "objective": "Identify information crossing an evaluation boundary and choose a split that matches the intended prediction task.",
+          "prerequisites": [
+            "027",
+            "074",
+            "091",
+            "094"
+          ],
+          "status": "draft",
+          "source": "manuscript/lessons/096-the-examination-already-seen.md",
+          "example": "examples/096_leakage.py"
+        },
+        {
+          "id": "097",
+          "slug": "tomorrow-s-monastery",
+          "title": "Tomorrow's Monastery",
+          "topics": [
+            "distribution change",
+            "monitoring",
+            "revalidation"
+          ],
+          "objective": "Explain why past evaluation does not guarantee performance after the data-generating situation changes.",
+          "prerequisites": [
+            "006",
+            "074",
+            "076",
+            "094",
+            "096"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "098",
+          "slug": "the-confident-novice",
+          "title": "The Confident Novice",
+          "topics": [
+            "calibration",
+            "thresholds",
+            "error costs"
+          ],
+          "objective": "Distinguish confidence scores, calibrated probabilities, and decisions with unequal consequences.",
+          "prerequisites": [
+            "073",
+            "076",
+            "080",
+            "087",
+            "091",
+            "094"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "099",
+          "slug": "the-speaking-machine",
+          "title": "The Speaking Machine",
+          "topics": [
+            "generative models",
+            "outputs",
+            "evidence"
+          ],
+          "objective": "Evaluate a generated answer against its specification and supporting evidence while distinguishing generation from verification.",
+          "prerequisites": [
+            "001",
+            "030",
+            "050",
+            "091",
+            "094",
+            "096",
+            "098"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "The Responsible Master",
+      "purpose": "Bring correctness, reproducibility, usability, and responsibility together over the life of a system.",
+      "lessons": [
+        {
+          "id": "100",
+          "slug": "the-untested-bridge",
+          "title": "The Untested Bridge",
+          "topics": [
+            "testing",
+            "properties",
+            "verification"
+          ],
+          "objective": "Choose complementary checks and state what their results establish and leave unresolved.",
+          "prerequisites": [
+            "005",
+            "030",
+            "036",
+            "045",
+            "063"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "101",
+          "slug": "the-kept-manuscript",
+          "title": "The Kept Manuscript",
+          "topics": [
+            "version control",
+            "reproducibility",
+            "dependencies"
+          ],
+          "objective": "Preserve enough code, data, environment information, and procedure to reproduce a result.",
+          "prerequisites": [
+            "025",
+            "027",
+            "045",
+            "064",
+            "077",
+            "100"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "102",
+          "slug": "the-broken-bowl",
+          "title": "The Broken Bowl",
+          "topics": [
+            "debugging",
+            "observability",
+            "failure analysis"
+          ],
+          "objective": "Use observations and controlled changes to investigate a failure without confusing correlation with cause.",
+          "prerequisites": [
+            "030",
+            "045",
+            "067",
+            "070",
+            "079",
+            "100"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "103",
+          "slug": "the-borrowed-key",
+          "title": "The Borrowed Key",
+          "topics": [
+            "authentication",
+            "authorization",
+            "least privilege"
+          ],
+          "objective": "Separate identity from permission and identify a system's trust boundaries and required authorities.",
+          "prerequisites": [
+            "024",
+            "027",
+            "035",
+            "065",
+            "070"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "104",
+          "slug": "the-visible-gate",
+          "title": "The Visible Gate",
+          "topics": [
+            "human-computer interaction",
+            "accessibility",
+            "feedback"
+          ],
+          "objective": "Evaluate an interface against users' tasks and differing abilities and identify recoverable errors.",
+          "prerequisites": [
+            "001",
+            "006",
+            "012",
+            "035",
+            "080",
+            "102"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "105",
+          "slug": "the-remembered-visitor",
+          "title": "The Remembered Visitor",
+          "topics": [
+            "privacy",
+            "data minimization",
+            "retention"
+          ],
+          "objective": "Justify collecting and keeping particular data in relation to a stated purpose and access policy.",
+          "prerequisites": [
+            "025",
+            "027",
+            "074",
+            "096",
+            "103"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "106",
+          "slug": "the-garden-kept",
+          "title": "The Garden Kept",
+          "topics": [
+            "maintenance",
+            "documentation",
+            "change"
+          ],
+          "objective": "Assess how an interface or dependency change affects users and maintainers over time.",
+          "prerequisites": [
+            "024",
+            "035",
+            "064",
+            "101",
+            "102",
+            "104"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "107",
+          "slug": "the-price-borne-by-others",
+          "title": "The Price Borne by Others",
+          "topics": [
+            "ethical analysis",
+            "stakeholders",
+            "accountability"
+          ],
+          "objective": "Identify affected people, conflicting values, and the distribution of benefits and burdens in a computational choice.",
+          "prerequisites": [
+            "001",
+            "006",
+            "079",
+            "087",
+            "090",
+            "098",
+            "104",
+            "105"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        },
+        {
+          "id": "108",
+          "slug": "the-master-laid-down-the-brush",
+          "title": "The Master Laid Down the Brush",
+          "topics": [
+            "integrated judgment",
+            "validation",
+            "limits"
+          ],
+          "objective": "Present an inspectable computational proposal, its evidence, its limits, and a reasoned decision about whether to use it.",
+          "prerequisites": [
+            "054",
+            "063",
+            "071",
+            "089",
+            "097",
+            "100",
+            "101",
+            "103",
+            "104",
+            "107"
+          ],
+          "status": "planned",
+          "source": null,
+          "example": null
+        }
+      ]
+    }
+  ]
+}
