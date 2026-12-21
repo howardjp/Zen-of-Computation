@@ -4,13 +4,16 @@
 import argparse
 import ast
 import json
+import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-SECTIONS = ["Koan", "Commentary", "Demonstration", "Practice", "Meditation", "Further Reading"]
+SECTIONS = ["Koan", "Commentary", "Demonstration", "Practice", "Meditation", "Further Reading", "Python Companion"]
+LANGUAGES = {"common-lisp": ".lisp", "python": ".py"}
 
 
 class ValidationError(ValueError):
@@ -34,8 +37,23 @@ def outside_fences(text):
         yield line, outside
 
 
-def python_blocks(text):
-    return re.findall(r"^```python\s*\n(.*?)^```\s*$", text, re.M | re.S)
+def code_blocks(text, language):
+    return re.findall(r"^```" + re.escape(language) + r"[ \t]*\n(.*?)^```[ \t]*$", text, re.M | re.S)
+
+
+def lesson_sections(text):
+    """Return ordered H2 sections, ignoring headings inside code fences."""
+    sections, heading, body = [], None, []
+    for line, outside in outside_fences(text):
+        if outside and line.startswith("## "):
+            if heading is not None:
+                sections.append((heading, "\n".join(body).strip()))
+            heading, body = line[3:], []
+        elif heading is not None:
+            body.append(line)
+    if heading is not None:
+        sections.append((heading, "\n".join(body).strip()))
+    return sections
 
 
 def validate(root=ROOT, run_examples=False):
@@ -62,7 +80,7 @@ def validate(root=ROOT, run_examples=False):
 
     if not isinstance(data, dict):
         raise ValidationError("curriculum.json must contain an object")
-    require(data.get("schema_version") == 1, "Unsupported curriculum schema_version")
+    require(data.get("schema_version") == 2, "Unsupported curriculum schema_version; paired examples use version 2")
     require(data.get("target_lessons") == 108, "This edition requires target_lessons = 108")
     for field in ("title", "subtitle", "author"):
         require(isinstance(data.get(field), str) and bool(data[field].strip()), f"Missing {field}")
@@ -108,7 +126,7 @@ def validate(root=ROOT, run_examples=False):
             status = lesson.get("status")
             require(status in ("planned", "draft"), f"{label}: status must be planned or draft")
             if status == "planned":
-                require(lesson.get("source") is None and lesson.get("example") is None, f"{label}: planned lessons must not declare source or example files")
+                require(lesson.get("source") is None and lesson.get("examples") in (None, {}), f"{label}: planned lessons must not declare source or example files")
                 continue
             if status != "draft":
                 continue
@@ -122,32 +140,49 @@ def validate(root=ROOT, run_examples=False):
             require(bool(lines) and lines[0] == f"# {lesson.get('title')}", f"{label}: first heading must match title")
             headings = [line[3:] for line in lines if line.startswith("## ")]
             require(headings == SECTIONS, f"{label}: expected sections in order: {', '.join(SECTIONS)}")
-            further = text.split("## Further Reading", 1)
-            require(len(further) == 2 and "https://" in further[1], f"{label}: Further Reading needs a source link")
-            if lesson.get("example") is not None:
-                example = path_for(lesson["example"], "examples/", label)
-                if example is not None:
-                    code = example.read_text(encoding="utf-8")
+            sections = dict(lesson_sections(text))
+            require("https://" in sections.get("Further Reading", ""), f"{label}: Further Reading needs a source link")
+            declared = lesson.get("examples")
+            if not isinstance(declared, dict) or set(declared) != set(LANGUAGES):
+                errors.append(f"{label}: examples must declare both common-lisp and python files")
+                continue
+            for language, suffix in LANGUAGES.items():
+                example = path_for(declared[language], "examples/", f"{label} ({language})")
+                if example is None:
+                    continue
+                require(example.suffix == suffix and example.name.startswith(f"{ident}_"), f"{label}: {language} example filename must start with the lesson id and end in {suffix}")
+                code = example.read_text(encoding="utf-8")
+                if language == "python":
                     try:
                         ast.parse(code, filename=str(example))
                     except SyntaxError as exc:
-                        errors.append(f"{label}: example syntax error: {exc}")
-                    require(any(block.strip() == code.strip() for block in python_blocks(text)), f"{label}: runnable example must match one Python code block exactly")
-                    examples.append(example)
+                        errors.append(f"{label}: Python example syntax error: {exc}")
+                section = "Practice" if language == "common-lisp" else "Python Companion"
+                blocks = code_blocks(sections.get(section, ""), language)
+                require(len(code_blocks(text, language)) == 1 and len(blocks) == 1, f"{label}: expected exactly one {language} block, in {section}")
+                require(len(blocks) == 1 and blocks[0].strip() == code.strip(), f"{label}: runnable {language} example must match its code block exactly")
+                examples.append(example)
     require(ids == [f"{i:03d}" for i in range(1, 109)], "Lesson ids must appear once each, in order 001–108")
     require(len(slugs) == len(set(str(s) for s in slugs)), "Duplicate lesson slug")
     actual = {p.resolve() for p in (root / "manuscript/lessons").rglob("*.md")}
     for unlisted in sorted(actual - sources):
         errors.append(f"Unlisted lesson source: {unlisted.relative_to(root)}")
+    require(len(examples) == len(set(examples)), "Example files must belong to only one lesson")
     require((root / "manuscript/preface.md").is_file(), "Missing manuscript/preface.md")
     if errors:
         raise ValidationError("\n".join(errors))
     if run_examples:
+        sbcl = shutil.which(os.environ.get("SBCL", "sbcl"))
+        if any(example.suffix == ".lisp" for example in examples) and not sbcl:
+            raise ValidationError("Running the Common Lisp examples requires SBCL. Install sbcl or set SBCL to its executable path. Use --skip-examples only for a structural check.")
         for example in examples:
+            command = [sys.executable, "-I", str(example)] if example.suffix == ".py" else [sbcl, "--noinform", "--no-sysinit", "--no-userinit", "--script", str(example)]
             try:
-                result = subprocess.run([sys.executable, "-I", str(example)], cwd=root, capture_output=True, text=True, timeout=15)
+                result = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=15)
             except subprocess.TimeoutExpired as exc:
                 raise ValidationError(f"Example timed out: {example.relative_to(root)}") from exc
+            except OSError as exc:
+                raise ValidationError(f"Cannot run example {example.relative_to(root)}: {exc}") from exc
             if result.returncode:
                 raise ValidationError(f"Example failed: {example.relative_to(root)}\n{result.stdout}\n{result.stderr}")
     return data, lessons, examples
@@ -163,7 +198,7 @@ def main():
         print(f"Validation failed:\n{exc}", file=sys.stderr)
         return 1
     drafts = sum(lesson["status"] == "draft" for lesson in lessons)
-    verb = "checked" if args.skip_examples else "executed"
+    verb = "structurally checked (not executed)" if args.skip_examples else "executed"
     print(f"Validated {len(data['parts'])} parts, {len(lessons)} lessons, {drafts} drafts; {verb} {len(examples)} examples.")
     return 0
 

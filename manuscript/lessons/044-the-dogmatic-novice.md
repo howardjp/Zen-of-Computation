@@ -61,7 +61,58 @@ The practical decision also depends on the workload. A service that routinely ha
 
 ## Practice
 
-This program evaluates the cost functions and checks the crossover boundaries. It does not execute two competing algorithms. Its output is a table of the stipulated work counts.
+This program evaluates the cost functions and checks the crossover boundaries. Its output is a table of the stipulated work counts. In `linear-cost`, `&key` gives the preparation cost a name, `setup`, and a default value of zero. Passing `:setup 10000` includes the preparation in that calculation.
+
+```common-lisp
+(defun quadratic-cost (n)
+  (* n n))
+
+(defun linear-cost (n &key (setup 0))
+  (+ setup (* 100 n)))
+
+(assert (loop for n from 1 below 100
+              always (< (quadratic-cost n) (linear-cost n))))
+(assert (= (quadratic-cost 100) (linear-cost 100)))
+(assert (> (quadratic-cost 101) (linear-cost 101)))
+(assert (< (quadratic-cost 161) (linear-cost 161 :setup 10000)))
+(assert (> (quadratic-cost 162) (linear-cost 162 :setup 10000)))
+
+(dolist (n '(1 10 50 100 200 1000))
+  (let* ((a (quadratic-cost n))
+         (b (linear-cost n))
+         (winner (cond ((= a b) "equal")
+                       ((< a b) "A")
+                       (t "B"))))
+    (format t "~4D items: A=~9:D B=~9:D lower=~A~%"
+            n a b winner)))
+```
+
+### Reading the Result
+
+For real implementations, we would first check that both methods satisfy the same requirements. We would then measure relevant input sizes and input patterns, report the environment, and include any preparation that the application must actually perform. Timing facilities measure the work placed inside their timed region, so preparation outside that region needs justification. The language runtime, memory management, and competing processes can also affect the result.[^044-lisp-time]
+
+A collection of timings can reveal that an analytical model has left out something important. It cannot establish an eventual growth rate for all larger inputs by itself. Conversely, a valid asymptotic argument cannot supply a clock reading for a machine it has never described. We can use the analysis to choose informative measurements and use those measurements to examine the assumptions of the model.
+
+For some workloads, a practical implementation selects between methods according to input size. Such a choice needs a measured threshold, the cost of making the selection, and a way to revisit the threshold when the implementation or environment changes. The original analysis still helps explain why such a threshold is sensible.
+
+## Meditation
+
+1. Replace the constant 100 with a positive constant $c$. Derive the crossover for $n^2$ and $cn$, and describe the effect of increasing $c$.
+2. Derive the positive crossover for $n^2$ and $10,000+100n$. Explain why rounding the root down would give an incorrect first input size at which the linear method is cheaper.
+3. Suppose the 10,000-unit preparation can be reused for ten jobs of the same size. Compare total costs and find the first positive integer size at which the prepared method is cheaper overall.
+4. A benchmark reports only inputs of size ten. State what that benchmark can establish about these two cost functions, and what evidence would be needed to choose a method for a service handling inputs from ten to one million.
+
+## Further Reading
+
+[^044-analysis]: Robert Sedgewick and Kevin Wayne, [“Analysis of Algorithms,” *Algorithms, Fourth Edition*](https://algs4.cs.princeton.edu/14analysis/). This introduces analytical cost models alongside empirical investigation. The two cost functions and their crossover calculations above are constructed examples.
+
+[^044-timeit]: Python Software Foundation, [“`timeit` — Measure Execution Time of Small Code Snippets,” *Python Documentation*](https://docs.python.org/3/library/timeit.html). See the treatment of setup work, repetition, and the interpretation of timing results.
+
+[^044-lisp-time]: LispWorks, [“TIME,” *Common Lisp HyperSpec*](https://www.lispworks.com/documentation/HyperSpec/Body/m_time.htm). Common Lisp's `time` evaluates a form and reports implementation-defined timing information. The discussion identifies several environmental conditions that affect those measurements.
+
+## Python Companion
+
+The Python version evaluates the same cost functions. Its optional `setup` argument plays the same role as the Common Lisp keyword argument. Both versions check the equal-cost boundary at 100 and the change from 161 to 162 when preparation is included.
 
 ```python
 def quadratic_cost(n):
@@ -85,21 +136,4 @@ for n in (1, 10, 50, 100, 200, 1000):
     print(f"{n:>4} items: A={a:>9,} B={b:>9,} lower={winner}")
 ```
 
-For real implementations, we would first check that both methods satisfy the same requirements. We would then measure relevant input sizes and input patterns, report the environment, and include any preparation that the application must actually perform. Python's `timeit` provides facilities for repeated measurements, but its setup phase is excluded from the timed region. That is useful when setup can be reused and misleading when we accidentally exclude work that every job requires.[^044-timeit]
-
-A collection of timings can reveal that an analytical model has left out something important. It cannot establish an eventual growth rate for all larger inputs by itself. Conversely, a valid asymptotic argument cannot supply a clock reading for a machine it has never described. We can use the analysis to choose informative measurements and use those measurements to examine the assumptions of the model.
-
-For some workloads, a practical implementation selects between methods according to input size. Such a choice needs a measured threshold, the cost of making the selection, and a way to revisit the threshold when the implementation or environment changes. The original analysis still helps explain why such a threshold is sensible.
-
-## Meditation
-
-1. Replace the constant 100 with a positive constant $c$. Derive the crossover for $n^2$ and $cn$, and describe the effect of increasing $c$.
-2. Derive the positive crossover for $n^2$ and $10,000+100n$. Explain why rounding the root down would give an incorrect first input size at which the linear method is cheaper.
-3. Suppose the 10,000-unit preparation can be reused for ten jobs of the same size. Compare total costs and find the first positive integer size at which the prepared method is cheaper overall.
-4. A benchmark reports only inputs of size ten. State what that benchmark can establish about these two cost functions, and what evidence would be needed to choose a method for a service handling inputs from ten to one million.
-
-## Further Reading
-
-[^044-analysis]: Robert Sedgewick and Kevin Wayne, [“Analysis of Algorithms,” *Algorithms, Fourth Edition*](https://algs4.cs.princeton.edu/14analysis/). This introduces analytical cost models alongside empirical investigation. The two cost functions and their crossover calculations above are constructed examples.
-
-[^044-timeit]: Python Software Foundation, [“`timeit` — Measure Execution Time of Small Code Snippets,” *Python Documentation*](https://docs.python.org/3/library/timeit.html). See the treatment of setup work, repetition, and the interpretation of timing results.
+For measuring actual implementations, Python's `timeit` provides facilities for repeated measurements, but its setup phase is excluded from the timed region. That is useful when setup can be reused and misleading when we accidentally exclude work that every job requires.[^044-timeit]

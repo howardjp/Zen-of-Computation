@@ -1,0 +1,25 @@
+(defun choose-route (routes)
+  (let ((best-name nil)
+        (best-distance nil))
+    (dolist (route routes best-name)
+      (destructuring-bind (name distance usable) route
+        (when (and usable
+                   (or (null best-name)
+                       (< distance best-distance)
+                       (and (= distance best-distance)
+                            (string< name best-name))))
+          (setf best-name name
+                best-distance distance))))))
+
+(let* ((routes '(("river" 800 t)
+                 ("hill" 500 nil)
+                 ("garden" 800 t)
+                 ("market" 1200 t)))
+       (original (copy-tree routes)))
+  (assert (equal (choose-route routes) "garden"))
+  (assert (equal (choose-route (reverse routes)) "garden"))
+  (assert (null (choose-route nil)))
+  (assert (null (choose-route '(("hill" 500 nil)))))
+  (assert (equal (choose-route '(("gate" 0 t))) "gate"))
+  (assert (equal routes original))
+  (format t "~A~%" (choose-route routes)))

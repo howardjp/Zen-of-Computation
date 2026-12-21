@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import sys
 
-from check import ROOT, ValidationError, outside_fences, validate
+from check import ROOT, ValidationError, lesson_sections, outside_fences, validate
 
 
 def yaml_header(values):
@@ -28,6 +28,40 @@ def chapter_text(text, lesson):
             line = f"## {lesson['id']}. {lesson['title']}" if line.startswith("# ") else "#" + line
         lines.append(line)
     return "\n".join(lines).strip() + "\n"
+
+
+def blog_body(text, tabs=False):
+    """Prepare the canonical lesson for a post, optionally pairing languages.
+
+    The tab form uses remark-directive containers. Keeping the contents as
+    Markdown lets the destination site handle highlighting and footnotes once
+    for the complete article. Its renderer supplies accessible tab behavior.
+    """
+    if not tabs:
+        return text.lstrip().split("\n", 1)[1].lstrip().rstrip() + "\n"
+    sections = lesson_sections(text)
+    companion = dict(sections)["Python Companion"]
+    chunks = []
+    for heading, body in sections:
+        if heading == "Python Companion":
+            continue
+        chunks.append(f"## {heading}\n\n")
+        if heading == "Practice":
+            # Shared interpretation remains visible whichever language the
+            # reader selects. Only language-specific teaching goes in panels.
+            practice, separator, shared = body.partition("\n### Reading the Result\n")
+            chunks.append(
+                '::::code-tabs\n\n'
+                ':::code-panel{language="common-lisp" label="Common Lisp"}\n\n'
+                '### Common Lisp\n\n' + practice.rstrip() + '\n\n:::\n\n'
+                ':::code-panel{language="python" label="Python"}\n\n'
+                '### Python\n\n' + companion + '\n\n:::\n\n::::\n\n'
+            )
+            if separator:
+                chunks.append("### Reading the Result\n\n" + shared.strip() + "\n\n")
+        else:
+            chunks.append(body + "\n\n")
+    return "".join(chunks).rstrip() + "\n"
 
 
 def generate_outline(root, output, data=None):
@@ -50,7 +84,7 @@ def generate_outline(root, output, data=None):
     output.write_text("\n".join(rows), encoding="utf-8")
 
 
-def build(root, output, html=False, epub=False, outline=None):
+def build(root, output, html=False, epub=False, outline=None, blog_tabs=False):
     data, lessons, _ = validate(root)
     pandoc = shutil.which("pandoc") if html or epub else None
     if (html or epub) and not pandoc:
@@ -72,7 +106,7 @@ def build(root, output, html=False, epub=False, outline=None):
             text = (root / lesson["source"]).read_text(encoding="utf-8")
             chunks.append(chapter_text(text, lesson))
             front = {"title": lesson["title"], "description": lesson["objective"], "author": data["author"], "series": data["title"], "lesson": lesson["id"], "part": part["number"], "draft": True, "tags": lesson["topics"]}
-            body = text.lstrip().split("\n", 1)[1].lstrip()
+            body = blog_body(text, tabs=blog_tabs)
             filename = f"{lesson['id']}-{lesson['slug']}.md"
             expected_posts.add(filename)
             (posts / filename).write_text(yaml_header(front) + body.rstrip() + "\n", encoding="utf-8")
@@ -102,13 +136,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--html", action="store_true", help="Also build a standalone HTML book with embedded CSS and MathML")
     parser.add_argument("--epub", action="store_true", help="Also build an EPUB book with MathML")
+    parser.add_argument("--blog-tabs", action="store_true", help="Pair Common Lisp and Python in remark-directive tab containers in blog exports")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "build", help="Directory for generated editions (default: build/)")
     parser.add_argument("--outline", type=Path, help="Also write an outline at this repository-relative path, e.g. OUTLINE.md")
     args = parser.parse_args()
     output = args.output_dir if args.output_dir.is_absolute() else ROOT / args.output_dir
     outline = args.outline if not args.outline or args.outline.is_absolute() else ROOT / args.outline
     try:
-        build(ROOT, output, args.html, args.epub, outline)
+        build(ROOT, output, args.html, args.epub, outline, args.blog_tabs)
     except (ValidationError, OSError, subprocess.CalledProcessError) as exc:
         print(f"Build failed: {exc}", file=sys.stderr)
         return 1

@@ -45,7 +45,87 @@ The 50 percent result is a consequence of this constructed example and its balan
 
 ## Practice
 
-This experiment requires only Python. The record's middle value identifies the visit, allowing us to separate rows without pretending that the visits identify separate readers.
+The record's middle value identifies the visit, allowing us to separate rows without pretending that the visits identify separate readers. The Common Lisp version stores the learned labels in a hash table whose `equal` test compares reader names by their string contents. In `(gethash reader learned 0)`, the last argument supplies the prediction for an unknown reader.[^096-lisp]
+
+`accuracy` requires a nonempty test set. It returns an exact ratio: one for the first evaluation and `1/2` for the second. Multiplying by 100 gives the percentages printed at the end.
+
+```common-lisp
+(defun accuracy (training testing)
+  (assert testing)
+  (let ((learned (make-hash-table :test #'equal)))
+    (dolist (record training)
+      (setf (gethash (first record) learned) (third record)))
+    (/ (loop for record in testing
+             count (= (gethash (first record) learned 0)
+                      (third record)))
+       (length testing))))
+
+(defun reader-ids (records)
+  (remove-duplicates (mapcar #'first records) :test #'equal))
+
+(let* ((readers '(("alder" 0) ("birch" 1) ("cedar" 0) ("dogwood" 1)
+                  ("elm" 1) ("fir" 0) ("ginkgo" 1) ("holly" 0)
+                  ("iris" 0) ("juniper" 1) ("kalmia" 0) ("larch" 1)))
+       (records (loop for (reader label) in readers
+                      append (loop for visit below 4
+                                   collect (list reader visit label))))
+       (row-train (remove-if-not (lambda (record) (< (second record) 3))
+                                 records))
+       (row-test (remove-if-not (lambda (record) (= (second record) 3))
+                                records))
+       (known-readers (mapcar #'first (subseq readers 0 8)))
+       (group-train (remove-if-not
+                     (lambda (record)
+                       (member (first record) known-readers :test #'equal))
+                     records))
+       (group-test (remove-if
+                    (lambda (record)
+                      (member (first record) known-readers :test #'equal))
+                    records)))
+  (assert (null (intersection row-train row-test :test #'equal)))
+  (assert (null (set-exclusive-or (reader-ids row-train)
+                                   (reader-ids row-test) :test #'equal)))
+  (assert (null (intersection (reader-ids group-train)
+                               (reader-ids group-test) :test #'equal)))
+  (assert (equal (list (length row-train) (length row-test)) '(36 12)))
+  (assert (equal (list (length group-train) (length group-test)) '(32 16)))
+  (assert (= (accuracy row-train row-test) 1))
+  (assert (= (accuracy group-train group-test) 1/2))
+
+  (format t "Separate rows, familiar readers: ~D%~%"
+          (* 100 (accuracy row-train row-test)))
+  (format t "Entirely new readers: ~D%~%"
+          (* 100 (accuracy group-train group-test))))
+```
+
+### Reading the Result
+
+The first assertion confirms that no complete record appears in both row-based subsets. The next assertion confirms that every reader does. Both statements are true, and inspecting only the first would miss the reason for the perfect score.
+
+In a less artificial model, removing the reader identifier may not remove all information that identifies a reader. Other repeated characteristics can perform the same role. The grouping should follow the intended prediction task. For a claim about future events, the order in time also matters. A group split answers one particular concern; it does not establish that every other part of the evaluation is sound.[^096-groups]
+
+The same care applies to preprocessing. Fit transformations on the training portion, then apply the fitted transformations to reserved data. During cross-validation, that fitting belongs inside each training fold. A pipeline helps keep these steps together, but its existence does not correct an inappropriate split or a feature that would be unavailable at prediction time.[^096-pitfalls]
+
+## Meditation
+
+1. Change the labels of the four held-out readers so that three are zero and one is one. Predict the group-based accuracy before running the program. Explain why an increased score would not show that the model learned anything new.
+2. Suppose the stated task is predicting a future loan for an existing reader. Describe which earlier records may be used and why placing later records in the training set would change the evaluation.
+3. A model predicts late returns at checkout using the eventual number of reminder letters sent about that loan. Explain what information would actually be available at checkout and propose a usable replacement, if one exists.
+4. Describe a small evaluation that keeps new readers separate, preserves the order of events, and fits any data transformations using training data alone. State the claim this evaluation could support and one claim it still could not support.
+
+## Further Reading
+
+[^096-groups]: The scikit-learn developers, [Cross-validation and grouped data](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data). The discussion explains why a split by individual records can be unsuitable when records share a subject or other grouping.
+
+[^096-pitfalls]: The scikit-learn developers, [Common pitfalls and recommended practices](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage). The examples distinguish fitting a transformation from applying an already fitted transformation.
+
+[^096-leakage]: Sayash Kapoor and Arvind Narayanan, [Leakage and the reproducibility crisis in machine-learning-based science](https://doi.org/10.1016/j.patter.2023.100804), *Patterns* 4(9), 100804 (2023). The authors also maintain a [project site](https://reproducible.cs.princeton.edu/) with related materials.
+
+[^096-lisp]: LispWorks, [“MAKE-HASH-TABLE,” *Common Lisp HyperSpec*](https://www.lispworks.com/documentation/HyperSpec/Body/f_mk_has.htm) and [“GETHASH”](https://www.lispworks.com/documentation/HyperSpec/Body/f_gethas.htm). These specify the table's key comparison and the default returned for a missing key.
+
+## Python Companion
+
+The Python version uses a dictionary for the same lookup rule. `learned.get(reader, 0)` supplies zero when the reader has not been seen. Python's division returns the accuracy as a floating-point number, giving `1.0` and `0.5` for these two evaluations.
 
 ```python
 readers = [
@@ -85,24 +165,3 @@ assert accuracy(group_train, group_test) == 0.5
 print(f"Separate rows, familiar readers: {accuracy(row_train, row_test):.0%}")
 print(f"Entirely new readers: {accuracy(group_train, group_test):.0%}")
 ```
-
-The first assertion confirms that no complete record appears in both row-based subsets. The next assertion confirms that every reader does. Both statements are true, and inspecting only the first would miss the reason for the perfect score.
-
-In a less artificial model, removing the reader identifier may not remove all information that identifies a reader. Other repeated characteristics can perform the same role. The grouping should follow the intended prediction task. For a claim about future events, the order in time also matters. A group split answers one particular concern; it does not establish that every other part of the evaluation is sound.[^096-groups]
-
-The same care applies to preprocessing. Fit transformations on the training portion, then apply the fitted transformations to reserved data. During cross-validation, that fitting belongs inside each training fold. A pipeline helps keep these steps together, but its existence does not correct an inappropriate split or a feature that would be unavailable at prediction time.[^096-pitfalls]
-
-## Meditation
-
-1. Change the labels of the four held-out readers so that three are zero and one is one. Predict the group-based accuracy before running the program. Explain why an increased score would not show that the model learned anything new.
-2. Suppose the stated task is predicting a future loan for an existing reader. Describe which earlier records may be used and why placing later records in the training set would change the evaluation.
-3. A model predicts late returns at checkout using the eventual number of reminder letters sent about that loan. Explain what information would actually be available at checkout and propose a usable replacement, if one exists.
-4. Describe a small evaluation that keeps new readers separate, preserves the order of events, and fits any data transformations using training data alone. State the claim this evaluation could support and one claim it still could not support.
-
-## Further Reading
-
-[^096-groups]: The scikit-learn developers, [Cross-validation and grouped data](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data). The discussion explains why a split by individual records can be unsuitable when records share a subject or other grouping.
-
-[^096-pitfalls]: The scikit-learn developers, [Common pitfalls and recommended practices](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage). The examples distinguish fitting a transformation from applying an already fitted transformation.
-
-[^096-leakage]: Sayash Kapoor and Arvind Narayanan, [Leakage and the reproducibility crisis in machine-learning-based science](https://doi.org/10.1016/j.patter.2023.100804), *Patterns* 4(9), 100804 (2023). The authors also maintain a [project site](https://reproducible.cs.princeton.edu/) with related materials.

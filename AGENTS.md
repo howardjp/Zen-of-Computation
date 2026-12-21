@@ -16,8 +16,11 @@ Develop *The Zen of Computation*, subtitled *The Art of Thinking Computationally
 
 - `curriculum.json` is the authoritative plan and metadata source.
 - `manuscript/preface.md` and `manuscript/lessons/` hold the canonical prose.
-- Every drafted lesson begins with its exact H1 title and has the H2 sections Koan, Commentary, Demonstration, Practice, Meditation, and Further Reading, in that order.
-- Keep a lesson's declared example file identical to its Python practice block. Prefer deterministic standard-library examples with substantive assertions.
+- Every drafted lesson begins with its exact H1 title and has the H2 sections Koan, Commentary, Demonstration, Practice, Meditation, Further Reading, and Python Companion, in that order.
+- Common Lisp is the primary language. Put its example and language-specific explanation in Practice; put the equivalent Python example and explanation in Python Companion at the end. Use the fenced language labels `common-lisp` and `python`.
+- Keep each declared example file identical to its corresponding code block. Manifest schema version 2 declares both paths in `examples`, with `common-lisp` and `python` keys. Prefer deterministic examples with substantive assertions.
+- A `### Reading the Result` subsection within Practice may hold shared interpretation. The blog exporter places this subsection after the language tabs so both sets of readers can see it.
+- Blog publication uses the `--blog-tabs` export. Keep the language panels as Markdown directives so the website handles syntax highlighting and footnotes consistently. The website defaults to Common Lisp and provides an accessible Python selector; the book retains the Python Companion at the end.
 - `OUTLINE.md` is generated from the manifest. Regenerate it rather than editing its tables manually.
 - `build/` contains generated editions. Make prose changes in the source files.
 
@@ -27,6 +30,6 @@ The initial statuses are `planned` and `draft`. A draft is available for editori
 
 ## Verification
 
-Run `python3 scripts/check.py` after relevant source, manifest, or example changes. Run `python3 scripts/build.py --html --epub --outline OUTLINE.md` when validating all editions and Pandoc is available; omit `--html --epub` for a Markdown-only build. Inspect substantive mathematical, numerical, and empirical claims independently of successful execution.
+Run `python3 scripts/check.py` after relevant source, manifest, or example changes. It executes both language versions and requires Python 3 and SBCL; `SBCL` may name a specific SBCL executable. `--skip-examples` is an explicit structural-only check, not evidence that examples ran. Run `python3 scripts/build.py --html --epub --blog-tabs --outline OUTLINE.md` when validating all editions and Pandoc is available; omit `--html --epub` for a Markdown-only build. Inspect substantive mathematical, numerical, and empirical claims independently of successful execution.
 
 Keep tooling small and directly useful to writing and reading. The initial repository has no Actions workflows or deployment system.

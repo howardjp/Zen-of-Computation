@@ -52,7 +52,57 @@ There is a second calculation we should make before accepting the machine's limi
 
 ## Practice
 
-This program computes the table using exact integer arithmetic. It does not perform billions of operations or time an exhibition program. Python's `isqrt` gives the integer square root, and `bit_length() - 1` gives $\lfloor\log_2 B\rfloor$ for a positive integer budget.
+This program computes the table using exact integer arithmetic. Common Lisp's `isqrt` gives the integer square root, and subtracting one from `integer-length` gives $\lfloor\log_2 B\rfloor$ for a positive integer budget. `expt` raises a number to a power. The program evaluates these formulas without running an exhibition program.[^039-lisp]
+
+```common-lisp
+(defun largest-inputs (budget)
+  (assert (and (integerp budget) (plusp budget)))
+  (list budget (isqrt budget) (1- (integer-length budget))))
+
+(let* ((old-budget (expt 2 20))
+       (new-budget (* old-budget 1024))
+       (old-sizes (largest-inputs old-budget))
+       (new-sizes (largest-inputs new-budget)))
+  (assert (equal old-sizes '(1048576 1024 20)))
+  (assert (equal new-sizes '(1073741824 32768 30)))
+
+  (dolist (budget (list 1 2 3 1000 old-budget new-budget))
+    (destructuring-bind (linear quadratic exponential)
+        (largest-inputs budget)
+      (assert (and (<= linear budget) (< budget (1+ linear))))
+      (assert (and (<= (expt quadratic 2) budget)
+                   (< budget (expt (1+ quadratic) 2))))
+      (assert (and (<= (expt 2 exponential) budget)
+                   (< budget (expt 2 (1+ exponential)))))))
+
+  (loop for label in '("linear" "quadratic" "exponential")
+        for old-n in old-sizes
+        for new-n in new-sizes
+        do (format t "~12A ~13:D -> ~13:D~%" label old-n new-n)))
+```
+
+### Reading the Result
+
+The boundary assertions check both sides of each answer. The reported input fits; the next integer does not. That matters because a decimal approximation to a logarithm or square root could put us on the wrong side of the deadline.
+
+Change the speedup and predict the new limits before running the program. Then change the old budget. A larger budget can alter the size of the answer considerably while leaving the relationship between growth and speedup intact. We derived that relationship from the cost functions, so it applies beyond the handful of values printed here.
+
+## Meditation
+
+1. Increase the budget by a factor of eight. Derive the change in the largest input for each of the three cost functions, accounting for integer rounding where necessary.
+2. Suppose checking one selection of $n$ books requires $n$ operations, so the work is $n2^n$. Find the largest input under each budget in the table. A short search over candidate input sizes is sufficient.
+3. The novice actually needs every book published before a specified year. Describe a procedure that avoids enumerating collections, and state the assumptions under which its work is proportional to the number of books.
+4. List two reasons that a real machine advertised as 1,024 times faster might fail to deliver 1,024 times the useful operations for this workload. Identify which assumption of our model each reason changes.
+
+## Further Reading
+
+[^039-analysis]: Robert Sedgewick and Kevin Wayne, [“Analysis of Algorithms,” *Algorithms, Fourth Edition*](https://algs4.cs.princeton.edu/14analysis/). The authors develop cost models, growth rates, and the relationship between analytical predictions and measurements. The budgets and exhibition example above are constructed for this lesson.
+
+[^039-lisp]: LispWorks, [“SQRT, ISQRT,” *Common Lisp HyperSpec*](https://www.lispworks.com/documentation/HyperSpec/Body/f_sqrt_.htm) and [“INTEGER-LENGTH”](https://www.lispworks.com/documentation/HyperSpec/Body/f_intege.htm). These specify the exact integer operations used in the calculation.
+
+## Python Companion
+
+The Python version uses the same exact integer calculations and checks the same boundaries. Here `isqrt` gives the integer square root, while `bit_length() - 1` gives $\lfloor\log_2 B\rfloor$ for a positive integer budget.
 
 ```python
 from math import isqrt
@@ -82,18 +132,3 @@ for label, old_n, new_n in zip(
 ):
     print(f"{label:12} {old_n:>13,} -> {new_n:>13,}")
 ```
-
-The boundary assertions check both sides of each answer. The reported input fits; the next integer does not. That matters because a decimal approximation to a logarithm or square root could put us on the wrong side of the deadline.
-
-Change the speedup and predict the new limits before running the program. Then change the old budget. A larger budget can alter the size of the answer considerably while leaving the relationship between growth and speedup intact. We derived that relationship from the cost functions, so it applies beyond the handful of values printed here.
-
-## Meditation
-
-1. Increase the budget by a factor of eight. Derive the change in the largest input for each of the three cost functions, accounting for integer rounding where necessary.
-2. Suppose checking one selection of $n$ books requires $n$ operations, so the work is $n2^n$. Find the largest input under each budget in the table. A short search over candidate input sizes is sufficient.
-3. The novice actually needs every book published before a specified year. Describe a procedure that avoids enumerating collections, and state the assumptions under which its work is proportional to the number of books.
-4. List two reasons that a real machine advertised as 1,024 times faster might fail to deliver 1,024 times the useful operations for this workload. Identify which assumption of our model each reason changes.
-
-## Further Reading
-
-[^039-analysis]: Robert Sedgewick and Kevin Wayne, [“Analysis of Algorithms,” *Algorithms, Fourth Edition*](https://algs4.cs.princeton.edu/14analysis/). The authors develop cost models, growth rates, and the relationship between analytical predictions and measurements. The budgets and exhibition example above are constructed for this lesson.

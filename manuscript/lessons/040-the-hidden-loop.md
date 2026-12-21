@@ -16,7 +16,7 @@
 
 ## Commentary
 
-A program can conceal a substantial amount of work inside a small expression. In Python, `value in seen` is a membership test. Its meaning is straightforward: determine whether the collection contains the value. Its cost depends on the collection and on how that collection performs the search.
+A program can conceal a substantial amount of work inside a small expression. A membership test determines whether a collection contains a value. Its cost depends on the collection and on how that collection performs the search.
 
 Suppose `seen` is a list. A straightforward membership search examines the elements until it finds a match or reaches the end. The first parcel is checked against an empty list. If the parcel numbers are all different, the second is compared with one previous number, the third with two, and so on. The loop in the novice's own code runs once per parcel. The search it calls does additional work on every pass.
 
@@ -48,11 +48,80 @@ We can change the data structure while preserving the question. A hash-based set
 
 Two values can be assigned the same index, so a table must resolve those collisions. Resizing can also make an individual insertion expensive. The usual expected and amortized guarantees account for these effects in different ways. They do not mean that every operation on every possible collection of values takes the same time. We will examine that distinction more closely in the lessons on average-case and amortized analysis.
 
-A set also has requirements that a list does not. Python requires set elements to be hashable, and sets do not provide positional indexing. Those differences can matter when choosing a representation.[^040-python] For our bounded integer parcel numbers, a set is a suitable candidate. For another application, preserving order or supporting a different notion of equality might change the choice.
+A hash-based representation also needs a consistent rule for equality and hashing. Positional access and preservation of insertion order are separate requirements, which the membership operation alone does not provide. For our bounded integer parcel numbers, a hash-based set is a suitable candidate. For another application, preserving order or supporting a different notion of equality might change the choice.
 
 ## Practice
 
-The following program makes the list search visible and counts its equality comparisons. The second function performs the same duplicate check using a Python set. We verify their answers on several small cases, then check the exact comparison formula on distinct inputs.
+The following program makes the sequential search visible and counts its equality comparisons. `coerce` copies the input list into a vector so that `aref` can select a recorded number by position. For each position `i`, the inner loop examines the earlier positions from zero through `i - 1`, preserving the order in which the numbers arrived. The copy adds linear work, which we are not counting as equality comparisons.
+
+The second function uses a Common Lisp hash table as a set. Every encountered integer becomes a key. `gethash` returns both the stored value and a flag telling us whether the key was present; we use that flag to detect the duplicate. The table's `eql` test compares our integer keys by value.[^040-lisp]
+
+```common-lisp
+(defun duplicate-with-count (numbers)
+  (let ((items (coerce numbers 'vector))
+        (comparisons 0))
+    (dotimes (i (length items) (values nil comparisons))
+      (dotimes (j i)
+        (incf comparisons)
+        (when (eql (aref items i) (aref items j))
+          (return-from duplicate-with-count
+            (values t comparisons)))))))
+
+(defun duplicate-with-table (numbers)
+  (let ((seen (make-hash-table :test #'eql)))
+    (dolist (number numbers nil)
+      (multiple-value-bind (stored present-p) (gethash number seen)
+        (declare (ignore stored))
+        (when present-p
+          (return-from duplicate-with-table t)))
+      (setf (gethash number seen) t))))
+
+(dolist (numbers '(() (7) (4 7 4) (8 8 8) (1 2 3)))
+  (assert (eql (duplicate-with-count numbers)
+               (duplicate-with-table numbers))))
+
+(assert (equal (multiple-value-list (duplicate-with-count '(4 7 4)))
+               '(t 2)))
+(assert (equal (multiple-value-list (duplicate-with-count '(8 8 8)))
+               '(t 1)))
+
+(dolist (n '(0 1 10 100 1000))
+  (let ((numbers (loop for i below n collect i)))
+    (multiple-value-bind (duplicate-p comparisons)
+        (duplicate-with-count numbers)
+      (assert (not duplicate-p))
+      (assert (not (duplicate-with-table numbers)))
+      (assert (= comparisons (/ (* n (1- n)) 2)))
+      (format t "~4D distinct values: ~7:D comparisons~%"
+              n comparisons))))
+```
+
+### Reading the Result
+
+The counter changes the implementation's running time, so we should not use this instrumented function for a fair timing comparison against the hash-based version. Its purpose is to expose the work being counted. The mathematical sum explains the count for every all-distinct input of size $n$ under the stated model; the executions check that this implementation behaves as the analysis predicts for the selected cases.
+
+The hash-based version returning the same answers on those cases is useful evidence about its behavior, but these tests do not establish its expected running-time guarantee. That guarantee comes from an analysis of the data structure under assumptions about hashing and resizing. Different kinds of claim require different support.
+
+There is another hidden cost to watch for in the attempted repair. If we convert the list of previously seen values into a new set on every pass, we repeatedly pay for building the set. A fast membership operation cannot erase the cost of preparing its data structure. Build an index at a point where later operations can reuse it, and include that construction in the total.
+
+## Meditation
+
+1. Put the first duplicate at the final input position. Compare the count when that value matches the first recorded value with the count when it matches the most recently recorded value.
+2. Suppose the list contains strings of length at most $m$, and equality may examine all $m$ characters. State an upper bound that accounts for both $n$ and $m$.
+3. Move the construction of a set into a loop that runs $n$ times. Assume each construction processes $n$ values in expected linear time. Derive the total expected construction cost.
+4. Describe a duplicate check that sorts a copy of the input and then compares adjacent values. State the ordering assumption it requires and the cost when the chosen sort has a worst-case $O(n\log n)$ guarantee.
+
+## Further Reading
+
+[^040-hashing]: Erik Demaine, Jason Ku, and Justin Solomon, [“Lecture 4: Hashing,” MIT 6.006, Spring 2020](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf). The notes distinguish comparison-based search, hashing assumptions, expected costs, and amortized resizing.
+
+[^040-python]: Python Software Foundation, [“Set Types,” *Python Documentation*](https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset). This specifies the operations and element requirements of Python sets; the abstract cost analysis above is separate from that language interface.
+
+[^040-lisp]: LispWorks, [“MAKE-HASH-TABLE,” *Common Lisp HyperSpec*](https://www.lispworks.com/documentation/HyperSpec/Body/f_mk_has.htm) and [“GETHASH”](https://www.lispworks.com/documentation/HyperSpec/Body/f_gethas.htm). The equality test determines which keys are considered the same; the second value returned by `gethash` records whether an entry exists.
+
+## Python Companion
+
+This version records the previous numbers in a Python list and searches them in arrival order. Its second function uses a set. Python requires set elements to be hashable, which our integer parcel numbers are, and sets do not provide positional indexing.[^040-python] The answers and comparison counts match the Common Lisp version.
 
 ```python
 def duplicate_with_count(values):
@@ -92,22 +161,3 @@ for n in (0, 1, 10, 100, 1000):
     assert comparisons == n * (n - 1) // 2
     print(f"{n:>4} distinct values: {comparisons:>7,} comparisons")
 ```
-
-The counter changes the implementation's running time, so we should not use this instrumented function for a fair timing comparison against the set version. Its purpose is to expose the work being counted. The mathematical sum explains the count for every all-distinct input of size $n$ under the stated model; the executions check that this implementation behaves as the analysis predicts for the selected cases.
-
-The set version returning the same answers on those cases is useful evidence about its behavior, but these tests do not establish its expected running-time guarantee. That guarantee comes from an analysis of the data structure under assumptions about hashing and resizing. Different kinds of claim require different support.
-
-There is another hidden cost to watch for in the attempted repair. If we convert the list of previously seen values into a new set on every pass, we repeatedly pay for building the set. A fast membership operation cannot erase the cost of preparing its data structure. Build an index at a point where later operations can reuse it, and include that construction in the total.
-
-## Meditation
-
-1. Put the first duplicate at the final input position. Compare the count when that value matches the first recorded value with the count when it matches the most recently recorded value.
-2. Suppose the list contains strings of length at most $m$, and equality may examine all $m$ characters. State an upper bound that accounts for both $n$ and $m$.
-3. Move the construction of a set into a loop that runs $n$ times. Assume each construction processes $n$ values in expected linear time. Derive the total expected construction cost.
-4. Describe a duplicate check that sorts a copy of the input and then compares adjacent values. State the ordering assumption it requires and the cost when the chosen sort has a worst-case $O(n\log n)$ guarantee.
-
-## Further Reading
-
-[^040-hashing]: Erik Demaine, Jason Ku, and Justin Solomon, [“Lecture 4: Hashing,” MIT 6.006, Spring 2020](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf). The notes distinguish comparison-based search, hashing assumptions, expected costs, and amortized resizing.
-
-[^040-python]: Python Software Foundation, [“Set Types,” *Python Documentation*](https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset). This specifies the operations and element requirements of Python sets; the abstract cost analysis above is separate from that language interface.

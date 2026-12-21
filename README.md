@@ -31,11 +31,13 @@ The gaps are positions for unwritten lessons. Each existing essay supplies the e
 
 Edit the lesson files in `manuscript/lessons/`. Their titles, order, subjects, prerequisites, and status are recorded in `curriculum.json`. The assembly script creates the book and individual blog exports from those same files.
 
+Common Lisp is the primary language in the manuscript. Each lesson keeps an equivalent Python version in a **Python Companion** section at the end. Website posts combine the language-specific explanations and programs in a tab box, with Common Lisp selected first and Python available beside it. Shared interpretation stays below the tabs.
+
 The blog exports carry `draft: true` and have no publication dates. Building an edition prepares files for review; there is no deployment or publishing step in the build.
 
 ## Check and Build
 
-Python 3 runs the checks and produces Markdown. Pandoc is additionally required for HTML and EPUB.
+Python 3 runs the tooling and produces Markdown. The complete example check also requires [SBCL](https://www.sbcl.org/), a Common Lisp implementation. Pandoc is additionally required for HTML and EPUB.
 
 ```bash
 python3 scripts/check.py
@@ -45,7 +47,7 @@ python3 scripts/build.py --outline OUTLINE.md
 To also prepare a standalone HTML book and an EPUB:
 
 ```bash
-python3 scripts/build.py --html --epub --outline OUTLINE.md
+python3 scripts/build.py --html --epub --blog-tabs --outline OUTLINE.md
 ```
 
 The build produces:
@@ -55,17 +57,19 @@ The build produces:
 | `build/zen-of-computation.md` | Assembled working manuscript |
 | `build/zen-of-computation.html` | Standalone reading copy, when requested |
 | `build/zen-of-computation.epub` | Ebook reading copy, when requested |
-| `build/posts/` | Individual Markdown posts with draft metadata |
+| `build/posts/` | Individual Markdown posts with draft metadata; `--blog-tabs` pairs their language examples |
 | `build/outline.md` | Complete working curriculum |
 | `OUTLINE.md` | Repository reading copy of the curriculum, when requested |
 
 The HTML edition embeds its styles and uses native MathML for equations. Generated editions are kept out of version control; `OUTLINE.md` is retained so the full plan is readable on GitHub.
 
-The checker verifies the manifest, lesson order, prerequisites, source files, headings, and example correspondence. It also executes all six initial examples, including their assertions. These checks support editorial review; the mathematical arguments and interpretation of the results still need to be read.
+The checker verifies the manifest, lesson order, prerequisites, source files, headings, and example correspondence. It also executes both language versions of all six initial examples, including their assertions. Set `SBCL` to an executable path if it is not available as `sbcl`. For a structural check without running either language, use `python3 scripts/check.py --skip-examples`; the output identifies that limited check. These checks support editorial review; the mathematical arguments and interpretation of the results still need to be read.
+
+The `--blog-tabs` option emits `code-tabs` and `code-panel` Markdown directives. A destination website must render those directives and provide the tab interaction. This export does not require Pandoc. Without that option, individual posts retain the book's section order and Python Companion.
 
 ## Working on a Lesson
 
-Each lesson has six sections: **Koan, Commentary, Demonstration, Practice, Meditation, and Further Reading**. A lesson's practical example also appears in its declared Python file under `examples/`. The checker requires that file to match a code block in the lesson, so the convenient standalone copy cannot silently diverge from the text.
+Each lesson has seven sections: **Koan, Commentary, Demonstration, Practice, Meditation, Further Reading, and Python Companion**. Practice introduces the Common Lisp example. Python Companion supplies the corresponding Python program at the end. Each program also appears in its declared file under `examples/`, and the checker requires exact agreement with its code block in the lesson. A `### Reading the Result` subsection within Practice holds any shared interpretation that should remain visible below the website's language selector.
 
 New drafts should make their assumptions explicit, cite primary sources, and give the reader something to explain, predict, or do. The next writing batch should develop the opening foundations and finish the remaining lessons in Part V, creating continuous sections around the initial sample.
 
