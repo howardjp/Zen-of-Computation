@@ -31,6 +31,8 @@ The gaps are positions for unwritten lessons. Each existing essay supplies the e
 
 Edit the lesson files in `manuscript/lessons/`. Their titles, order, subjects, prerequisites, and status are recorded in `curriculum.json`. The assembly script creates the book and individual blog exports from those same files.
 
+When a Further Reading section contains only footnote definitions, exports omit its empty heading and preserve the notes; sections with visible reading recommendations retain their headings.
+
 Common Lisp is the primary language in the manuscript. Each lesson keeps an equivalent Python version in a **Python Companion** section at the end. Website posts combine the language-specific explanations and programs in a tab box, with Common Lisp selected first and Python available beside it. Shared interpretation stays below the tabs.
 
 The blog exports carry `draft: true` and have no publication dates. Building an edition prepares files for review; there is no deployment or publishing step in the build.

@@ -28,6 +28,8 @@ Develop *The Zen of Computation*, subtitled *The Art of Thinking Computationally
 
 The initial statuses are `planned` and `draft`. A draft is available for editorial review; the generated blog metadata preserves that status. Maintain the distinction between a proposed outline entry, a written draft, and an author's publication decision. Assign publication dates only as part of a requested publication task.
 
+Use date-only publication values in `YYYY-MM-DD` format. Never include a time or timezone with a publication date, including in manuscript metadata and generated blog frontmatter.
+
 ## Verification
 
 Run `python3 scripts/check.py` after relevant source, manifest, or example changes. It executes both language versions and requires Python 3 and SBCL; `SBCL` may name a specific SBCL executable. `--skip-examples` is an explicit structural-only check, not evidence that examples ran. Run `python3 scripts/build.py --html --epub --blog-tabs --outline OUTLINE.md` when validating all editions and Pandoc is available; omit `--html --epub` for a Markdown-only build. Inspect substantive mathematical, numerical, and empirical claims independently of successful execution.

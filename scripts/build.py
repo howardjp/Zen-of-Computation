@@ -17,7 +17,36 @@ def yaml_header(values):
     return "---\n" + "\n".join(f"{key}: {json.dumps(value, ensure_ascii=False)}" for key, value in values.items()) + "\n---\n\n"
 
 
+def omit_footnote_only_reading_headings(text):
+    """Remove empty reading headings while preserving every definition line."""
+    lines = text.splitlines(keepends=True)
+    sections = [(index, line[3:]) for index, (line, outside) in enumerate(outside_fences(text))
+                if outside and line.startswith("## ")]
+    omitted = set()
+    for position, (start, heading) in enumerate(sections):
+        if heading != "Further Reading":
+            continue
+        end = sections[position + 1][0] if position + 1 < len(sections) else len(lines)
+        found_note = False
+        for line in lines[start + 1:end]:
+            if not line.strip():
+                continue
+            if re.match(r"^ {0,3}\[\^[^\]]+\]:", line):
+                found_note = True
+            elif found_note and line.expandtabs(4).startswith("    "):
+                # Indented continuation paragraphs belong to the note.
+                continue
+            else:
+                # Keep prose, lists, code, and any unfamiliar Markdown form.
+                break
+        else:
+            if found_note:
+                omitted.add(start)
+    return "".join(line for index, line in enumerate(lines) if index not in omitted)
+
+
 def chapter_text(text, lesson):
+    text = omit_footnote_only_reading_headings(text)
     lines = []
     for line, outside in outside_fences(text):
         if outside:
@@ -37,6 +66,7 @@ def blog_body(text, tabs=False):
     Markdown lets the destination site handle highlighting and footnotes once
     for the complete article. Its renderer supplies accessible tab behavior.
     """
+    text = omit_footnote_only_reading_headings(text)
     if not tabs:
         return text.lstrip().split("\n", 1)[1].lstrip().rstrip() + "\n"
     sections = lesson_sections(text)
